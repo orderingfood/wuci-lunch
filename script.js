@@ -2645,7 +2645,7 @@ function initializeDates() {
                         <thead>
         
                             <tr>
-        
+                                <th>狀態</th>
                                 <th>報餐日期</th>
                                 <th>工號</th>
                                 <th>姓名</th>
@@ -2654,9 +2654,7 @@ function initializeDates() {
                                 <th>餐別</th>
                                 <th>葷素別</th>
                                 <th>代報人</th>
-                                <th>報餐時間</th>
-                                <th>狀態</th>
-        
+                                <th>報餐時間</th>       
                             </tr>
         
                         </thead>
@@ -2741,6 +2739,10 @@ function initializeDates() {
                     html += `
         
                         <tr>
+
+                            <td>
+                                ${statusHtml}
+                            </td>
         
                             <td>
                                 ${item.orderDate || ""}
@@ -2779,11 +2781,7 @@ function initializeDates() {
         
                             <td>
                                 ${item.orderTime || ""}
-                            </td>
-        
-                            <td>
-                                ${statusHtml}
-                            </td>
+                            </td>      
         
                         </tr>
         
