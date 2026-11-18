@@ -2964,6 +2964,7 @@ function initializeDates() {
             // ==========================================
             // 取得目前時間
             // ==========================================
+        
             const now = new Date();
         
             const today =
@@ -2974,14 +2975,12 @@ function initializeDates() {
             const currentMinutes =
                 now.getHours() * 60 + now.getMinutes();
         
-            // 統一日期格式，兼容 YYYY/MM/DD 與 YYYY-MM-DD
             const normalizedOrderDate = String(orderDate || "")
                 .trim()
                 .replace(/-/g, "/");
         
             const normalizedToday = today;
         
-            // 統一餐別文字
             const normalizedMealTime = String(mealTime || "")
                 .trim()
                 .replace(/\s/g, "");
@@ -2989,185 +2988,151 @@ function initializeDates() {
             // ==========================================
             // 當天午餐：09:00 起禁止取消
             // ==========================================
+        
             if (
                 normalizedOrderDate === normalizedToday &&
                 normalizedMealTime.includes("午餐") &&
                 currentMinutes >= 540
             ) {
+        
                 alert(
                     "⚠️ 已超過午餐取消期限！\n\n" +
                     "當天午餐只能在上午 09:00 前取消。"
                 );
+        
                 return;
             }
         
             // ==========================================
             // 當天晚餐：14:00 起禁止取消
             // ==========================================
+        
             if (
                 normalizedOrderDate === normalizedToday &&
                 normalizedMealTime.includes("晚餐") &&
                 currentMinutes >= 840
             ) {
+        
                 alert(
                     "⚠️ 已超過晚餐取消期限！\n\n" +
                     "當天晚餐只能在下午 14:00 前取消。"
                 );
+        
                 return;
             }
         
-            // =================================================
+            // ==========================================
             // 確認取消
-            // =================================================
+            // ==========================================
         
-            const confirmCancel =
-                confirm(
-                    "⚠️ 確定要取消這筆報餐嗎？\n\n" +
-                    "報餐日期：" +
-                    orderDate +
-                    "\n" +
-                    "工號：" +
-                    employeeId +
-                    "\n" +
-                    "餐別：" +
-                    mealTime +
-                    "\n\n" +
-                    "取消後將無法復原。"
-                );
-        
-        
-            // -------------------------------------------------
-            // 使用者選擇「取消」
-            // -------------------------------------------------
+            const confirmCancel = confirm(
+                "⚠️ 確定要取消這筆報餐嗎？\n\n" +
+                "報餐日期：" + orderDate + "\n" +
+                "工號：" + employeeId + "\n" +
+                "餐別：" + mealTime + "\n\n" +
+                "取消後將無法復原。"
+            );
         
             if (!confirmCancel) {
-        
                 return;
-        
             }
         
-        
-            // =================================================
+            // ==========================================
             // 取得查詢結果區域
-            // =================================================
+            // ==========================================
         
-            const resultBox =
-                document.getElementById(
-                    "queryResult"
-                );
-        
-        
-            // =================================================
-            // 顯示處理中
-            // =================================================
+            const resultBox = document.getElementById("queryResult");
         
             resultBox.innerHTML = `
-            
                 <div class="hint">
                     ⏳ 正在取消報餐，請稍候...
                 </div>
-            
             `;
-        
         
             try {
         
-                // =================================================
+                // ==========================================
                 // 建立取消 API
-                // =================================================
+                // 改用日期 + 工號 + 餐別定位
+                // 不再使用 rowNumber
+                // ==========================================
         
-            const url =
-                GOOGLE_SCRIPT_URL +
-                "?action=cancelOrder" +
-                "&rowNumber=" +
-                encodeURIComponent(
-                    rowNumber
-                );
+                const params = new URLSearchParams({
         
+                    action: "cancelOrder",
         
-                console.log(
-                    "取消報餐 API：",
-                    url
-                );
+                    orderDate: String(orderDate).trim(),
         
+                    employeeId: String(employeeId)
+                        .trim()
+                        .toUpperCase(),
         
-                // =================================================
+                    mealTime: String(mealTime).trim()
+        
+                });
+        
+                const url =
+                    GOOGLE_SCRIPT_URL + "?" + params.toString();
+        
+                console.log("取消報餐 API：", url);
+        
+                // ==========================================
                 // 呼叫 Google Apps Script
-                // =================================================
+                // ==========================================
         
-                const response =
-                    await fetch(
-                        url
+                const response = await fetch(url);
+        
+                if (!response.ok) {
+                    throw new Error(
+                        "伺服器回應錯誤：" + response.status
                     );
+                }
         
+                const result = await response.json();
         
-                const result =
-                    await response.json();
+                console.log("取消報餐結果：", result);
         
-        
-                console.log(
-                    "取消報餐結果：",
-                    result
-                );
-        
-        
-                // =================================================
+                // ==========================================
                 // 取消失敗
-                // =================================================
+                // ==========================================
         
-                if (
-                    !result.success
-                ) {
+                if (!result.success) {
         
                     resultBox.innerHTML = `
-                    
                         <div class="result-fail">
                             ❌ ${
-                                result.message ||
-                                "取消報餐失敗"
+                                result.message || "取消報餐失敗"
                             }
                         </div>
-                    
                     `;
         
                     return;
-        
                 }
         
-        
-                // =================================================
+                // ==========================================
                 // 取消成功
-                // =================================================
+                // ==========================================
         
-                alert(
-                    "✅ 報餐已成功取消！"
-                );
+                alert("✅ 報餐已成功取消！");
         
-        
-                // =================================================
+                // ==========================================
                 // 重新查詢
-                // =================================================
+                // ==========================================
         
                 await queryOrders();
         
-        
             }
-        
         
             catch (error) {
         
-                console.error(
-                    "取消報餐失敗：",
-                    error
-                );
-        
+                console.error("取消報餐失敗：", error);
         
                 resultBox.innerHTML = `
-                
                     <div class="result-fail">
-                        ❌ 取消報餐失敗，請稍後再試。
+                        ❌ ${
+                            error.message || "取消報餐失敗，請稍後再試。"
+                        }
                     </div>
-                
                 `;
         
             }
