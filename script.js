@@ -2025,31 +2025,24 @@ function initializeDates() {
 
             };
 
-        // =================================================
-        // 查詢日期區間限制
-        // 今天～未來30天
-        // =================================================
+
+         // =================================================
+         // 查詢日期區間限制
+         // 可選：過去35天～未來30天
+         // 預設：今天～未來30天
+         // =================================================
         
         function initializeQueryDates() {
         
             const startInput =
-                document.getElementById(
-                    "queryStartDate"
-                );
+                document.getElementById("queryStartDate");
         
             const endInput =
-                document.getElementById(
-                    "queryEndDate"
-                );
+                document.getElementById("queryEndDate");
         
         
-            if (
-                !startInput ||
-                !endInput
-            ) {
-        
+            if (!startInput || !endInput) {
                 return;
-        
             }
         
         
@@ -2057,64 +2050,59 @@ function initializeDates() {
             // 今天
             // -------------------------------------------------
         
-            const today =
-                new Date();
-        
+            const today = new Date();
         
             const todayStr =
-                formatLocalDate(
-                    today
-                );
+                formatLocalDate(today);
+        
+        
+            // -------------------------------------------------
+            // 今天 - 35 天
+            // -------------------------------------------------
+        
+            const minDate = new Date(today);
+        
+            minDate.setDate(
+                minDate.getDate() - 35
+            );
+        
+            const minDateStr =
+                formatLocalDate(minDate);
         
         
             // -------------------------------------------------
             // 今天 + 30 天
             // -------------------------------------------------
         
-            const maxDate =
-                new Date(
-                    today
-                );
-        
+            const maxDate = new Date(today);
         
             maxDate.setDate(
                 maxDate.getDate() + 30
             );
         
-        
             const maxDateStr =
-                formatLocalDate(
-                    maxDate
-                );
+                formatLocalDate(maxDate);
         
         
             // -------------------------------------------------
-            // 設定 HTML 原生限制
+            // 設定日曆可選範圍
             // -------------------------------------------------
         
-            startInput.min =
-                todayStr;
+            startInput.min = minDateStr;
+            startInput.max = maxDateStr;
         
-            startInput.max =
-                maxDateStr;
-        
-        
-            endInput.min =
-                todayStr;
-        
-            endInput.max =
-                maxDateStr;
+            endInput.min = minDateStr;
+            endInput.max = maxDateStr;
         
         
             // -------------------------------------------------
             // 預設日期
+            // 起始：今天
+            // 結束：未來30天
             // -------------------------------------------------
         
-            startInput.value =
-                todayStr;
-        
-            endInput.value =
-                maxDateStr;
+            startInput.value = todayStr;
+            endInput.value = maxDateStr;
         
         
             // =================================================
@@ -2125,57 +2113,30 @@ function initializeDates() {
                 "change",
                 function () {
         
-                    const selectedDate =
-                        this.value;
+                    const selectedDate = this.value;
         
         
-                    // ---------------------------------------------
-                    // 超過 30 天
-                    // ---------------------------------------------
-        
-                    if (
-                        selectedDate > maxDateStr
-                    ) {
+                    if (selectedDate > maxDateStr) {
         
                         alert(
-                            "❌ 查詢日期最多只能選擇今天起 30 天內！"
+                            "❌ 查詢日期不能超過未來30天！"
                         );
         
-        
-                        this.value =
-                            todayStr;
-        
-        
+                        this.value = todayStr;
                         return;
-        
                     }
         
         
-                    // ---------------------------------------------
-                    // 今天以前
-                    // ---------------------------------------------
-        
-                    if (
-                        selectedDate < todayStr
-                    ) {
+                    if (selectedDate < minDateStr) {
         
                         alert(
-                            "❌ 查詢日期不能選擇今天以前的日期！"
+                            "❌ 查詢日期不能早於過去35天！"
                         );
         
-        
-                        this.value =
-                            todayStr;
-        
-        
+                        this.value = minDateStr;
                         return;
-        
                     }
         
-        
-                    // ---------------------------------------------
-                    // 起始日期不能晚於結束日期
-                    // ---------------------------------------------
         
                     if (
                         endInput.value &&
@@ -2186,9 +2147,7 @@ function initializeDates() {
                             "❌ 起始日期不能晚於結束日期！"
                         );
         
-        
-                        this.value =
-                            endInput.value;
+                        this.value = endInput.value;
         
                     }
         
@@ -2204,57 +2163,30 @@ function initializeDates() {
                 "change",
                 function () {
         
-                    const selectedDate =
-                        this.value;
+                    const selectedDate = this.value;
         
         
-                    // ---------------------------------------------
-                    // 超過 30 天
-                    // ---------------------------------------------
-        
-                    if (
-                        selectedDate > maxDateStr
-                    ) {
+                    if (selectedDate > maxDateStr) {
         
                         alert(
-                            "❌ 查詢日期最多只能選擇今天起 30 天內！"
+                            "❌ 查詢日期不能超過未來30天！"
                         );
         
-        
-                        this.value =
-                            maxDateStr;
-        
-        
+                        this.value = maxDateStr;
                         return;
-        
                     }
         
         
-                    // ---------------------------------------------
-                    // 今天以前
-                    // ---------------------------------------------
-        
-                    if (
-                        selectedDate < todayStr
-                    ) {
+                    if (selectedDate < minDateStr) {
         
                         alert(
-                            "❌ 查詢日期不能選擇今天以前的日期！"
+                            "❌ 查詢日期不能早於過去35天！"
                         );
         
-        
-                        this.value =
-                            todayStr;
-        
-        
+                        this.value = minDateStr;
                         return;
-        
                     }
         
-        
-                    // ---------------------------------------------
-                    // 結束日期不能早於開始日期
-                    // ---------------------------------------------
         
                     if (
                         startInput.value &&
@@ -2262,12 +2194,10 @@ function initializeDates() {
                     ) {
         
                         alert(
-                            "❌ 結束日期不能早於開始日期！"
+                            "❌ 結束日期不能早於起始日期！"
                         );
         
-        
-                        this.value =
-                            startInput.value;
+                        this.value = startInput.value;
         
                     }
         
@@ -2275,6 +2205,9 @@ function initializeDates() {
             );
         
         }
+
+
+
 
 
         // =================================================
