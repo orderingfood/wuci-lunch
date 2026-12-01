@@ -2911,6 +2911,20 @@ function initializeDates() {
                 .replace(/-/g, "/");
         
             const normalizedToday = today;
+
+            // ==========================================
+            // 過去日期：禁止取消
+            // ==========================================
+                
+            if (
+                normalizedOrderDate < normalizedToday
+            ) {                
+                alert(
+                    "⚠️ 過去日期的報餐已無法取消！\n\n" +
+                    "僅能取消今天或未來日期的報餐。"
+                );    
+                 return;
+            }
         
             const normalizedMealTime = String(mealTime || "")
                 .trim()
