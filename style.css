@@ -2784,27 +2784,28 @@
         ================================================= */
         
         .card {
-            background: #d5deeb;
-            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.22);
+            background: #d9d5ce;
+            box-shadow: 0 5px 20px rgba(30, 25, 20, 0.22);
         }
         
-        /* 表單標題與文字 */
+        /* 表單標題 */
         .card h2 {
-            color: #263b56;
+            color: #493f35;
         }
         
+        /* 欄位標籤 */
         .card .input-group label {
-            color: #334155;
+            color: #514940;
         }
         
-        /* 輸入欄位維持較亮，方便閱讀 */
+        /* 輸入欄位維持明亮 */
         .card .input-field,
         .card .auto-field {
-            background-color: #f1f5f9;
-            color: #1e293b;
+            background-color: #f5f2ed;
+            color: #39332d;
         }
         
-        /* 提示文字稍微加深 */
+        /* 提示文字 */
         .card .hint {
-            color: #475569;
+            color: #6b6258;
         }
