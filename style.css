@@ -2777,3 +2777,35 @@
             }
         
         }
+
+
+        /* =================================================
+           聖誕夜間效果：員工團膳報餐表單
+        ================================================= */
+        
+        #page-order .card {
+            background: #dfe7f2;
+        
+            box-shadow:
+                0 5px 18px rgba(15, 23, 42, 0.16);
+        
+            transition:
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+        
+        /* 表單標題 */
+        #page-order .card h2 {
+            color: #24558a;
+        }
+        
+        /* 保持輸入欄位清晰 */
+        #page-order .card .input-field,
+        #page-order .card .auto-field {
+            background-color: #f8fafc;
+        }
+        
+        /* 表單文字 */
+        #page-order .card .input-group label {
+            color: #374151;
+        }
