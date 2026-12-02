@@ -1993,14 +1993,13 @@ function initializeDates() {
                 // =================================================
                 
                 if (
+                    CHRISTMAS_EFFECT_MODE === "CHRISTMAS" &&
                     ChristmasMode.enabled === true &&
                     ChristmasMode.giftEnabled === true &&
                     !skippedToday &&
                     (result.successCount || 0) > 0
                 ) {
-                
                     showChristmasGift();
-                
                 }
 
                 
