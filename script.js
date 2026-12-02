@@ -4969,25 +4969,29 @@ function initializeDates() {
         
             }
         
-            gift.classList.add("opened");
-        
+            gift.classList.add("opened");        
+
                 const christmasMessages = [
                     "🎄 聖誕快樂！<br>感謝您辛苦的付出！<br>祝您平安、健康、幸福！ ❤️",
-                
-                    "🎅 今天的幸運值爆表！<br>願好運與驚喜接踵而來！<br>祝您每天都充滿笑容！ ✨",
-                
-                    "❄️ 冬日的祝福送給您！<br>願所有努力都有美好回報！<br>平安順心、事事如意！ 🎁",
-                
-                    "🎁 聖誕驚喜降臨！<br>願煩惱通通消失，好運悄悄來臨！<br>祝您幸福滿滿！ ❤️",
-                
-                    "🌟 今日幸運星就是您！<br>願未來的每一天都閃閃發亮！<br>健康平安、心想事成！ 🎄"
+                    "🎅 今天的幸運值爆表！<br>願好運與驚喜接踵而來！ ✨",
+                    "❄️ 冬日的祝福送給您！<br>願所有努力都有美好回報！ 🎁",
+                    "🎁 聖誕驚喜降臨！<br>願煩惱通通消失，好運悄悄來臨！ ❤️",
+                    "🌟 今日幸運星就是您！<br>願未來的每一天都閃閃發亮！ 🎄"
                 ];
                 
+                // 隨機抽選祝福語
                 const randomIndex = Math.floor(
                     Math.random() * christmasMessages.length
                 );
                 
-                message.innerHTML = christmasMessages[randomIndex];
+                // 隨機產生 80～100 運氣值
+                const luckValue = Math.floor(Math.random() * 21) + 80;
+                
+                message.innerHTML =
+                    christmasMessages[randomIndex] +
+                    "<br><br>🍀 今日運氣值：" +
+                    luckValue +
+                    " / 100";
         
             button.style.display = "block";
         
