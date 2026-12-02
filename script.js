@@ -5009,7 +5009,7 @@ function initializeDates() {
             "DOMContentLoaded",
             function() {
         
-                initChristmasEffect();
+               // initChristmasEffect();
         
             }
         );
