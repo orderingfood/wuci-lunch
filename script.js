@@ -4725,7 +4725,7 @@ function initializeDates() {
         
                     snow.className = "christmas-snowflake";
         
-                    snow.textContent = "❄";
+                    snow.textContent = "❅";
         
                     snow.style.left =
                         Math.random() * 100 + "%";
