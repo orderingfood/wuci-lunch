@@ -2800,3 +2800,11 @@
             color: #51413D;
         }
 
+        /* 聖誕夜背景 */
+        body {
+            background-image: url("./christmas-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
