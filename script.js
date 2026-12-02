@@ -4630,3 +4630,157 @@ function initializeDates() {
         
             renderMealStatistics();
         }
+
+
+
+        /* =================================================
+           聖誕模式控制中心
+        ================================================= */
+        
+        const ChristmasMode = {
+        
+            enabled: false,
+        
+            snowEnabled: false,
+        
+            snowTimer: null,
+        
+            // 開啟整個聖誕模式
+            enable() {
+        
+                this.enabled = true;
+        
+                this.enableSnow();
+        
+            },
+        
+            // 關閉整個聖誕模式
+            disable() {
+        
+                this.enabled = false;
+        
+                this.disableSnow();
+        
+            },
+        
+            // 開啟飄雪
+            enableSnow() {
+        
+                if (!this.enabled) return;
+        
+                this.snowEnabled = true;
+        
+                const container =
+                    document.getElementById("christmasSnow");
+        
+                if (!container) return;
+        
+                container.classList.add("active");
+        
+                this.disableSnowTimer();
+        
+                // 清除舊雪花
+                container.innerHTML = "";
+        
+                // 產生雪花
+                const snowCount =
+                    window.innerWidth <= 600 ? 25 : 55;
+        
+                for (let i = 0; i < snowCount; i++) {
+        
+                    const snow =
+                        document.createElement("div");
+        
+                    snow.className = "christmas-snow";
+        
+                    snow.textContent = "❄";
+        
+                    snow.style.left =
+                        Math.random() * 100 + "%";
+        
+                    snow.style.fontSize =
+                        (Math.random() * 12 + 10) + "px";
+        
+                    snow.style.opacity =
+                        Math.random() * 0.6 + 0.3;
+        
+                    snow.style.animationDuration =
+                        (Math.random() * 8 + 7) + "s";
+        
+                    snow.style.animationDelay =
+                        -(Math.random() * 15) + "s";
+        
+                    container.appendChild(snow);
+        
+                }
+        
+            },
+        
+            // 關閉飄雪
+            disableSnow() {
+        
+                this.snowEnabled = false;
+        
+                this.disableSnowTimer();
+        
+                const container =
+                    document.getElementById("christmasSnow");
+        
+                if (container) {
+        
+                    container.classList.remove("active");
+        
+                    container.innerHTML = "";
+        
+                }
+        
+            },
+        
+            // 清除計時器
+            disableSnowTimer() {
+        
+                if (this.snowTimer) {
+        
+                    clearInterval(this.snowTimer);
+        
+                    this.snowTimer = null;
+        
+                }
+        
+            }
+        
+        };
+        
+        
+        /* =================================================
+           手動控制函式
+        ================================================= */
+        
+        // 開啟聖誕模式
+        function enableChristmas() {
+        
+            ChristmasMode.enable();
+        
+        }
+        
+        // 關閉聖誕模式
+        function disableChristmas() {
+        
+            ChristmasMode.disable();
+        
+        }
+        
+        // 單獨開啟飄雪
+        function enableChristmasSnow() {
+        
+            ChristmasMode.enableSnow();
+        
+        }
+        
+        // 單獨關閉飄雪
+        function disableChristmasSnow() {
+        
+            ChristmasMode.disableSnow();
+        
+        }
+
