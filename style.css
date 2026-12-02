@@ -2800,32 +2800,20 @@
             color: #51413D;
         }
 
-        /* 聖誕夜背景 */
+        /* 聖誕夜背景：電腦版 */
         body {
             background-image: url("./christmas-bg.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }
-
-
-        /* 所有頁面統一聖誕背景 */
-        html,
-        body {
-            min-height: 100%;
-        }
-        
-        body {
-            background-image: url("./images/christmas-bg.png") !important;
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
             background-attachment: fixed;
         }
         
-        /* 功能頁面背景透明，避免蓋掉聖誕背景 */
-        .system-pages,
-        .system-page {
-            background: transparent !important;
+        /* 手機版 */
+        @media (max-width: 768px) {
+            body {
+                background-size: cover;
+                background-position: center center;
+                background-attachment: scroll;
+            }
         }
