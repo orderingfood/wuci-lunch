@@ -2316,3 +2316,50 @@
         .meal-stat-table-wrapper {
             border-top: 3px solid #8b5cf6;
         }
+
+
+
+        /* =================================================
+           聖誕節模式：飄雪特效
+        ================================================= */
+        
+        .christmas-snow-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 9990;
+            display: none;
+        }
+        
+        .christmas-snow-container.active {
+            display: block;
+        }
+        
+        .christmas-snow {
+            position: absolute;
+            top: -20px;
+            color: white;
+            opacity: 0.85;
+            user-select: none;
+            animation: christmas-fall linear infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+        
+        @keyframes christmas-fall {
+            0% {
+                transform: translate3d(0, -20px, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate3d(40px, 110vh, 0) rotate(360deg);
+            }
+        }
+        
+        /* 減少動畫 */
+        @media (prefers-reduced-motion: reduce) {
+            .christmas-snow {
+                animation: none;
+            }
+        }
