@@ -479,6 +479,70 @@
          class="christmas-snow-container">
     </div>
 
+    <!-- =================================================
+    🎁 聖誕節禮物開箱視窗
+    ================================================= -->
+    
+    <div id="christmasGiftOverlay"
+         class="christmas-overlay">
+    
+        <div class="christmas-gift-box">
+    
+            <!-- 關閉按鈕 -->
+            <button
+                class="christmas-close"
+                onclick="closeChristmasGift()">
+                ✕
+            </button>
+    
+            <!-- 標題 -->
+            <div class="christmas-title">
+                🎄 聖誕快樂 🎄
+            </div>
+    
+            <!-- 禮物盒 -->
+            <div id="christmasGift"
+                 class="christmas-gift"
+                 onclick="openChristmasGift()">
+    
+                <div class="gift-lid">
+                    <div class="gift-ribbon"></div>
+                </div>
+    
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+    
+                <div class="gift-bow">
+                    🎀
+                </div>
+    
+            </div>
+    
+            <!-- 開箱提示及祝福 -->
+            <div id="christmasGiftMessage"
+                 class="christmas-message">
+    
+                🎁 點擊禮物，拆開驚喜！
+    
+            </div>
+    
+            <!-- 確認按鈕 -->
+            <button
+                id="christmasConfirmBtn"
+                class="christmas-confirm"
+                onclick="closeChristmasGift()"
+                style="display:none;">
+    
+                請收下 ❤️
+    
+            </button>
+    
+        </div>
+    
+    </div>
+
+    
 </body>
 
 </html>
