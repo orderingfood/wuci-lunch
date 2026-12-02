@@ -2809,8 +2809,31 @@
             background-attachment: fixed !important;
         }
         
+        /* 手機版：固定背景，不隨頁面高度改變 */
         @media (max-width: 768px) {
             body {
+                background-image: none !important;
                 background-attachment: scroll !important;
+            }
+        
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                z-index: 0;
+                background-image: url("./christmas-bg.png");
+                background-size: cover;
+                background-position: center center;
+                background-repeat: no-repeat;
+                pointer-events: none;
+            }
+        
+            /* 讓網頁內容顯示在背景上方 */
+            body > * {
+                position: relative;
+                z-index: 1;
             }
         }
