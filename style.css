@@ -2779,26 +2779,4 @@
         }
 
 
-        /* =================================================
-           聖誕夜間效果：員工團膳報餐表單
-        ================================================= */
-        
-        .card {
-            background: #35483D;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-        }
-        
-        .card h2,
-        .card .input-group label {
-            color: #F7F2E8;
-        }
-        
-        .card .hint {
-            color: #D5DCCF;
-        }
-        
-        .card .input-field,
-        .card .auto-field {
-            background-color: #F7F2E8;
-            color: #26352C;
-        }
+
