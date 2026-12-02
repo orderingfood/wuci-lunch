@@ -1983,23 +1983,19 @@ function initializeDates() {
                         天
                 
                     </div>
-
-
-                // =================================================
-                // 🎄 聖誕節：報餐完成觸發中央禮物開箱
-                // =================================================
                 
+                    ${resultMessages.join("")}
+                
+                `;
+
+                // 🎁 報餐成功觸發聖誕禮物
                 if (
-                    window.christmasEffectEnabled &&
+                    CHRISTMAS_EFFECT_MODE === "CHRISTMAS" &&
                     !skippedToday &&
                     (result.successCount || 0) > 0
                 ) {
                     showChristmasGift();
                 }
-                
-                    ${resultMessages.join("")}
-                
-                `;
                 
                 } catch (error) {
                 
