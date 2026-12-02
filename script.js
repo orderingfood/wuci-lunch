@@ -4723,7 +4723,7 @@ function initializeDates() {
                     const snow =
                         document.createElement("div");
         
-                    snow.className = "christmas-snow";
+                    snow.className = "christmas-snowflake";
         
                     snow.textContent = "❄";
         
