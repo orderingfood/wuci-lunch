@@ -4734,7 +4734,7 @@ function initializeDates() {
                         (Math.random() * 12 + 10) + "px";
         
                     snow.style.opacity =
-                        Math.random() * 0.6 + 0.3;
+                        Math.random() * 0.25 + 0.75;
         
                     snow.style.animationDuration =
                         (Math.random() * 8 + 7) + "s";
