@@ -1988,14 +1988,21 @@ function initializeDates() {
                 
                 `;
 
-                // 🎁 報餐成功觸發聖誕禮物
+                // =================================================
+                // 🎄 聖誕節：報餐成功後觸發禮物
+                // =================================================
+                
                 if (
-                    CHRISTMAS_EFFECT_MODE === "CHRISTMAS" &&
+                    ChristmasMode.enabled === true &&
+                    ChristmasMode.giftEnabled === true &&
                     !skippedToday &&
                     (result.successCount || 0) > 0
                 ) {
+                
                     showChristmasGift();
+                
                 }
+
                 
                 } catch (error) {
                 
@@ -4784,7 +4791,7 @@ const ChristmasMode = {
    手動控制函式
 ================================================= */
 
-// 開啟聖誕模式
+// 開啟完整聖誕模式
 function enableChristmas() {
 
     ChristmasMode.enabled = true;
@@ -4796,7 +4803,7 @@ function enableChristmas() {
 
 }
 
-// 關閉聖誕模式
+// 關閉全部聖誕特效
 function disableChristmas() {
 
     ChristmasMode.disable();
@@ -4819,14 +4826,16 @@ function disableChristmasSnow() {
 
 }
 
-// 開啟禮物特效
+// 單獨開啟禮物
 function enableChristmasGift() {
+
+    ChristmasMode.enabled = true;
 
     ChristmasMode.giftEnabled = true;
 
 }
 
-// 關閉禮物特效
+// 單獨關閉禮物
 function disableChristmasGift() {
 
     ChristmasMode.giftEnabled = false;
