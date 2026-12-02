@@ -4656,7 +4656,7 @@ function initializeDates() {
         // SNOW      = 只有飄雪
         // CHRISTMAS = 飄雪 + 禮物開箱
         
-        const CHRISTMAS_EFFECT_MODE = "OFF";
+        const CHRISTMAS_EFFECT_MODE = "CHRISTMAS";
         
         
         /* =================================================
@@ -5009,7 +5009,7 @@ function initializeDates() {
             "DOMContentLoaded",
             function() {
         
-               // initChristmasEffect();
+                initChristmasEffect();
         
             }
         );
