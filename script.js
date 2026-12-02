@@ -1983,7 +1983,19 @@ function initializeDates() {
                         天
                 
                     </div>
+
+
+                // =================================================
+                // 🎄 聖誕節：報餐完成觸發中央禮物開箱
+                // =================================================
                 
+                if (
+                    window.christmasEffectEnabled &&
+                    !skippedToday &&
+                    (result.successCount || 0) > 0
+                ) {
+                    showChristmasGift();
+                }
                 
                     ${resultMessages.join("")}
                 
@@ -4783,4 +4795,267 @@ function initializeDates() {
             ChristmasMode.disableSnow();
         
         }
+        
+        
+        /* =================================================
+           🎄 聖誕節特效控制中心
+        ================================================= */
+        
+        // OFF       = 全部關閉
+        // SNOW      = 只有飄雪
+        // CHRISTMAS = 飄雪 + 禮物開箱
+        
+        const CHRISTMAS_EFFECT_MODE = "OFF";
+        
+        
+        /* =================================================
+           全域變數
+        ================================================= */
+        
+        let christmasSnowTimer = null;
+        
+        
+        /* =================================================
+           初始化聖誕特效
+        ================================================= */
+        
+        function initChristmasEffect() {
+        
+            // 先清除舊特效
+            stopChristmasEffect();
+        
+            // 關閉模式
+            if (CHRISTMAS_EFFECT_MODE === "OFF") {
+                return;
+            }
+        
+            const container =
+                document.getElementById("christmasSnow");
+        
+            if (!container) {
+                return;
+            }
+        
+            // 顯示飄雪容器
+            container.style.display = "block";
+        
+            // 立即產生雪花
+            createChristmasSnow();
+        
+            // 持續產生雪花
+            christmasSnowTimer =
+                setInterval(
+                    createChristmasSnow,
+                    350
+                );
+        
+        }
+        
+        
+        /* =================================================
+           建立雪花
+        ================================================= */
+        
+        function createChristmasSnow() {
+        
+            const container =
+                document.getElementById("christmasSnow");
+        
+            if (!container) {
+                return;
+            }
+        
+            // 限制雪花數量
+            if (container.childElementCount > 70) {
+                return;
+            }
+        
+            const snow =
+                document.createElement("div");
+        
+            snow.className =
+                "christmas-snowflake";
+        
+            snow.textContent = "❄";
+        
+            snow.style.left =
+                Math.random() * 100 + "%";
+        
+            snow.style.fontSize =
+                (10 + Math.random() * 16) + "px";
+        
+            snow.style.opacity =
+                0.4 + Math.random() * 0.6;
+        
+            const duration =
+                5 + Math.random() * 7;
+        
+            snow.style.animationDuration =
+                duration + "s";
+        
+            container.appendChild(snow);
+        
+            setTimeout(function() {
+        
+                snow.remove();
+        
+            }, duration * 1000);
+        
+        }
+        
+        
+        /* =================================================
+           關閉全部聖誕特效
+        ================================================= */
+        
+        function stopChristmasEffect() {
+        
+            // 停止雪花產生
+            if (christmasSnowTimer) {
+        
+                clearInterval(christmasSnowTimer);
+        
+                christmasSnowTimer = null;
+        
+            }
+        
+            // 清除所有雪花
+            const container =
+                document.getElementById("christmasSnow");
+        
+            if (container) {
+        
+                container.innerHTML = "";
+        
+                container.style.display = "none";
+        
+            }
+        
+            // 關閉禮物視窗
+            closeChristmasGift();
+        
+        }
+        
+        
+        /* =================================================
+           🎁 報餐成功後顯示禮物
+        ================================================= */
+        
+        function showChristmasGift() {
+        
+            // 只有 CHRISTMAS 模式才能顯示
+            if (CHRISTMAS_EFFECT_MODE !== "CHRISTMAS") {
+                return;
+            }
+        
+            const overlay =
+                document.getElementById(
+                    "christmasGiftOverlay"
+                );
+        
+            const gift =
+                document.getElementById(
+                    "christmasGift"
+                );
+        
+            const message =
+                document.getElementById(
+                    "christmasGiftMessage"
+                );
+        
+            const button =
+                document.getElementById(
+                    "christmasConfirmBtn"
+                );
+        
+            if (!overlay || !gift || !message || !button) {
+                return;
+            }
+        
+            // 重設禮物狀態
+            gift.classList.remove("opened");
+        
+            message.innerHTML =
+                "🎁 點擊禮物，拆開驚喜！";
+        
+            button.style.display = "none";
+        
+            // 顯示視窗
+            overlay.classList.add("active");
+        
+        }
+        
+        
+        /* =================================================
+           🎁 點擊禮物開箱
+        ================================================= */
+        
+        function openChristmasGift() {
+        
+            const gift =
+                document.getElementById(
+                    "christmasGift"
+                );
+        
+            if (!gift) {
+                return;
+            }
+        
+            // 防止重複開箱
+            if (gift.classList.contains("opened")) {
+                return;
+            }
+        
+            // 開啟禮物
+            gift.classList.add("opened");
+        
+            // 顯示祝福
+            document.getElementById(
+                "christmasGiftMessage"
+            ).innerHTML =
+        
+                "🎄 聖誕快樂！<br>" +
+                "感謝您辛苦的付出！<br>" +
+                "祝您平安、健康、幸福！ ❤️";
+        
+            // 顯示確認按鈕
+            document.getElementById(
+                "christmasConfirmBtn"
+            ).style.display = "block";
+        
+        }
+        
+        
+        /* =================================================
+           關閉禮物視窗
+        ================================================= */
+        
+        function closeChristmasGift() {
+        
+            const overlay =
+                document.getElementById(
+                    "christmasGiftOverlay"
+                );
+        
+            if (overlay) {
+        
+                overlay.classList.remove("active");
+        
+            }
+        
+        }
+        
+        
+        /* =================================================
+           網頁載入後啟動
+        ================================================= */
+        
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+        
+                initChristmasEffect();
+        
+            }
+        );
 
