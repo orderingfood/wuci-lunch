@@ -2802,18 +2802,15 @@
 
         /* 聖誕夜背景：電腦版 */
         body {
-            background-image: url("./christmas-bg.png");
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            background-image: url("./christmas-bg.png") !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
         }
         
-        /* 手機版 */
         @media (max-width: 768px) {
             body {
-                background-size: cover;
-                background-position: center center;
-                background-attachment: scroll;
+                background-attachment: scroll !important;
             }
         }
