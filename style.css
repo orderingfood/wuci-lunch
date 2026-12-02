@@ -2778,5 +2778,25 @@
         
         }
 
-
+        /* 聖誕夜臨時背景特效 */
+        .card {
+            background: #F8EDEB;
+            box-shadow: 0 5px 20px rgba(100, 65, 60, 0.12);
+        }
+        
+        /* 表單標題與文字 */
+        .card h2 {
+            color: #68514B;
+        }
+        
+        .card .input-group label {
+            color: #68514B;
+        }
+        
+        /* 輸入欄位 */
+        .card .input-field,
+        .card .auto-field {
+            background-color: #FDF8F5;
+            color: #51413D;
+        }
 
