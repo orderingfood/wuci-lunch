@@ -2808,3 +2808,24 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
         }
+
+
+        /* 所有頁面統一聖誕背景 */
+        html,
+        body {
+            min-height: 100%;
+        }
+        
+        body {
+            background-image: url("./images/christmas-bg.png") !important;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        
+        /* 功能頁面背景透明，避免蓋掉聖誕背景 */
+        .system-pages,
+        .system-page {
+            background: transparent !important;
+        }
